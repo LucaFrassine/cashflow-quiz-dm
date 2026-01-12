@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASHFLOW AUDIT: Il Sistema Anti-Rate per Business High-Ticket</title>
+    <style>
+        /* ===== MAGNETIC MARKETING THEME (KENNEDY STYLE) ===== */
+        :root {
+            --bg-creme: #fffdf2;
+            --magnetic-red: #c41e3a;
+            --magnetic-green: #28a745;
+            --magnetic-yellow: #ffff00;
+            --text-black: #1a1a1a;
+            --border-gray: #d1d1d1;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Georgia", serif;
+            line-height: 1.5;
+            color: var(--text-black);
+            background-color: var(--bg-creme);
+            padding: 0;
+            margin: 0;
+        }
+
+        .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+        /* ===== LAYOUT ===== */
+        .wrapper {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            border-left: 1px solid var(--border-gray);
+            border-right: 1px solid var(--border-gray);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        .content-padding { padding: 40px 25px; }
+
+        /* ===== HEADLINES ===== */
+        .headline-box {
+            text-align: center;
+            border-bottom: 3px double var(--magnetic-red);
+            padding: 30px 15px;
+            background: #fff;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--magnetic-red);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .sub-headline {
+            font-size: 20px;
+            font-style: italic;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .highlight { background-color: var(--magnetic-yellow); padding: 2px 5px; font-weight: bold; }
+
+        /* ===== SECTIONS ===== */
+        .section { display: none; }
+        .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ===== BOXES & CARDS ===== */
+        .gift-box {
+            background-color: #fff9e6;
+            border: 2px dashed var(--magnetic-red);
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .gift-title {
+            font-size: 24px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .testimonial-card {
+            border: 1px solid #eee;
+            padding: 15px;
+            font-size: 14px;
+            background: #fafafa;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-style: normal;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn-container { text-align: center; margin: 30px 0; }
+
+        .btn-magnetic {
+            display: inline-block;
+            width: 100%;
+            max-width: 500px;
+            background-color: #5cb85c;
+            color: white;
+            font-family: sans-serif;
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            padding: 20px 10px;
+            border: none;
+            border-bottom: 5px solid #3e8e41;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.1s;
+        }
+
+        .btn-magnetic:hover { background-color: #4cae4c; transform: scale(1.02); }
+        .btn-magnetic:active { transform: translateY(3px); border-bottom: 2px solid #3e8e41; }
+
+        .btn-subtext {
+            display: block;
+            font-size: 13px;
+            font-weight: normal;
+            margin-top: 5px;
+            text-transform: none;
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background: #f1f1f1;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+            font-family: sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* BOTTONE QUICK INSTAGRAM (NELL'HEADER RISULTATI) */
+        .btn-quick-ig {
+            display: inline-block;
+            background: var(--magnetic-green);
+            color: white;
+            text-decoration: none;
+            font-family: sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-top: 15px;
+            text-transform: uppercase;
+            border-bottom: 3px solid #3e8e41;
+            transition: transform 0.1s;
+        }
+
+        .btn-quick-ig:hover { background-color: #4cae4c; transform: scale(1.02); }
+
+        /* ===== QUIZ UI ===== */
+        .quiz-container {
+            background: #fff;
+            border: 1px solid var(--border-gray);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #eee;
+            margin-bottom: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--magnetic-red);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .question-title { font-size: 20px; font-weight: bold; margin-bottom: 25px; }
+
+        .option-list { list-style: none; }
+        .option-item { margin-bottom: 12px; }
+
+        .option-item input { display: none; }
+        .option-item label {
+            display: block;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            cursor: pointer;
+            font-family: sans-serif;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .option-item input:checked + label {
+            border-color: var(--magnetic-red);
+            background: #fff5f5;
+            font-weight: bold;
+        }
+
+        /* ===== RESULTS ===== */
+        .result-header {
+            background: var(--text-black);
+            color: white;
+            padding: 30px 15px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-header h2 {
+            font-size: 28px;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+
+        .score-badge {
+            display: inline-block;
+            background: var(--magnetic-yellow);
+            color: black;
+            padding: 5px 15px;
+            font-weight: bold;
+            font-family: sans-serif;
+            margin-top: 15px;
+        }
+
+        .correction-box {
+            border-left: 5px solid var(--magnetic-red);
+            padding: 15px;
+            background: #f9f9f9;
+            margin: 20px 0;
+        }
+
+        .rule-ribbon {
+            background: var(--magnetic-red);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 30px 0;
+        }
+
+        .kit-benefits {
+            background: #f0f8ff;
+            border: 2px solid #5cb85c;
+            padding: 15px;
+            margin: 25px 0;
+            font-family: sans-serif;
+        }
+
+        .kit-benefits h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-black);
+        }
+
+        .kit-benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .kit-benefits li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 15px;
+        }
+
+        .kit-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--magnetic-green);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .urgency-text {
+            background: #fff3cd;
+            border-left: 4px solid #ff9800;
+            padding: 12px 15px;
+            margin: 15px 0;
+            font-size: 14px;
+            font-family: sans-serif;
+            font-weight: 500;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 12px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* ===== MEDIA QUERIES PER MOBILE ===== */
+        @media (max-width: 600px) {
+            .wrapper { border: none; }
+            .content-padding { padding: 25px 15px; }
+            
+            h1 { font-size: 24px; }
+            .sub-headline { font-size: 17px; }
+            
+            .result-header h2 { font-size: 24px; }
+            
+            .testimonial-grid { grid-template-columns: 1fr; }
+            
+            .btn-magnetic { font-size: 18px; padding: 15px 5px; }
+            
+            .gift-title { font-size: 20px; }
+            
+            .question-title { font-size: 18px; }
+
+            .btn-quick-ig { font-size: 13px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    
+    <!-- ===== LANDING PAGE (SALES LETTER STYLE) ===== -->
+    <section id="landing" class="section active">
+        <div class="headline-box">
+            <h1>Quanto Cashflow stai bruciando <br>senza saperlo?</h1>
+            <p class="sub-headline">"La maggior parte degli imprenditori High-Ticket sta trasformando la propria azienda in una <span class="highlight">finanziaria a fondo perduto</span>... ecco come smettere in 120 secondi."</p>
+            
+            <!-- BOTTONE SUBITO SOTTO L'HEADLINE -->
+            <div class="btn-container" style="margin-top:25px; margin-bottom:0;">
+                <button class="btn-magnetic" onclick="startQuiz()">
+                    SÌ! Voglio fare il test ora
+                    <span class="btn-subtext">Gratis • 2 Minuti • Risultato Immediato</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="content-padding">
+            <p>Caro Imprenditore,</p>
+            <p>Se vendi servizi da migliaia di euro ma ti ritrovi a rincorrere rate, gestire insoluti e guardare un conto corrente che non riflette il tuo fatturato... <strong>hai un problema di Modello di Incasso.</strong></p>
+            
+            <div class="gift-box">
+                <div class="gift-title">Bonus Operativo (Gratis)</div>
+                <p>Il <strong>"Cashflow Reset Kit"</strong><br>
+                <span style="font-size:16px;">Script pagamento unico + Policy anti-rate + Checklist 7 regole</span><br>
+                <span style="font-size:14px; color:#666;">Lo sblocchi su Instagram completando la diagnosi (2 min).</span></p>
+            </div>
+
+            <h2 style="text-align:center; margin-bottom:20px;">Principi del Cashflow Management:</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    "Il controllo della cassa è l'unica metrica che conta davvero quando scali sopra i 100k."
+                    <span class="testimonial-author">— Principio #1</span>
+                </div>
+                <div class="testimonial-card">
+                    "Smetti di vendere a credito. Impara a farti pagare subito o non vendere affatto."
+                    <span class="testimonial-author">— Principio #2</span>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn-magnetic" onclick="startQuiz()">
+                    SÌ! Voglio fare il test ora
+                    <span class="btn-subtext">Gratis • 2 Minuti • Risultato Immediato</span>
+                </button>
+            </div>
+
+            <div style="background:#f4f4f4; padding:20px; border:1px solid #ddd; font-size:14px;">
+                <h3 class="sans" style="font-size:16px; margin-bottom:10px;">PERCHÉ QUESTO TEST È DIVERSO:</h3>
+                <ul class="sans" style="margin-left:20px;">
+                    <li><strong>Zero Fuffa:</strong> Diagnosi numerica basata sui tuoi dati reali.</li>
+                    <li><strong>Nessuna Email:</strong> Non ti chiediamo dati per vedere il risultato.</li>
+                    <li><strong>Kit Operativo:</strong> Ricevi strumenti pratici su Instagram alla fine.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== QUIZ SECTION ===== -->
+    <section id="quiz" class="section">
+        <div class="content-padding">
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p class="sans" style="font-size:13px; color:#666; margin-bottom:10px;">DOMANDA <span id="current-q">1</span> DI 8 • ~2 minuti</p>
+            
+            <div id="question-container" class="quiz-container">
+                <!-- JS renders here -->
+            </div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button id="prev-btn" class="btn-secondary" onclick="prevQuestion()" style="flex:1" disabled>INDIETRO</button>
+                <button id="next-btn" class="btn-secondary" onclick="nextQuestion()" style="flex:2; background:var(--text-black); color:white;" disabled>AVANTI →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESULT: CASH-FIRST ===== -->
+    <section id="result-cash-first" class="section">
+        <div class="result-header">
+            <p class="sans" style="text-transform:uppercase; font-size:12px; letter-spacing:2px;">Diagnosi Completata</p>
+            <h2>PROFILO: CASH-FIRST</h2>
+            <div class="score-badge">SCORE: <span data-score></span>/32</div>
+            <br>
+            <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-quick-ig" target="_blank">📩 SCRIVIMI "KIT" IN DM</a>
+        </div>
+        <div class="content-padding">
+            <p><strong>Complimenti.</strong> Sei una rarità nel mercato italiano. Hai policy chiare e il tuo business non è una banca per i tuoi clienti.</p>
+            
+            <div class="correction-box">
+                <h3 class="sans">2 CORREZIONI URGENTI:</h3>
+                <p style="margin-top:10px;">1. Alza l'anticipo del 10% per massimizzare il ROI immediato.</p>
+                <p>2. Automatizza i solleciti per liberare tempo operativo.</p>
+            </div>
+
+            <div class="rule-ribbon">REGOLA: "Niente saldo = Niente accesso"</div>
+
+            <div class="kit-benefits">
+                <h4>📦 Cosa ricevi nel Cashflow Reset Kit:</h4>
+                <ul>
+                    <li><strong>Script "Pagamento Unico"</strong> – Frase esatta per chiudere senza rate</li>
+                    <li><strong>Policy Anti-Rate</strong> – Template pronto da inviare prima della call</li>
+                    <li><strong>Checklist 7 Regole</strong> – Sistema per proteggere la cassa quando scali</li>
+                </ul>
+            </div>
+
+            <div class="urgency-text">
+                ⚠️ <strong>Anche con un profilo Cash-First</strong>, se alzi i ticket o il volume senza policy scritte, rischi di tornare indietro. Questo kit ti blinda.
+            </div>
+
+            <div class="btn-container">
+                <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-magnetic" target="_blank">
+                    📩 SCRIVIMI "KIT" IN DM PER RICEVERLO
+                    <span class="btn-subtext">✓ Risposta immediata • ✓ Zero email • ✓ Tutto su Instagram</span>
+                </a>
+            </div>
+            <p class="sans" style="text-align:center; font-size:13px; color:#666; margin-top:10px;">
+                Scrivimi su Instagram così ti mando il kit e possiamo parlare del tuo caso specifico.
+            </p>
+            <button class="btn-secondary" onclick="restartQuiz(true)" style="width:100%; margin-top:20px;">Ricomincia il test</button>
+        </div>
+    </section>
+
+    <!-- ===== RESULT: RATE-DIPENDENTE ===== -->
+    <section id="result-rate-dipendente" class="section">
+        <div class="result-header" style="background: #d9534f;">
+            <p class="sans" style="text-transform:uppercase; font-size:12px; letter-spacing:2px;">Diagnosi Completata</p>
+            <h2>RATE-DIPENDENTE</h2>
+            <div class="score-badge">SCORE: <span data-score></span>/32</div>
+            <br>
+            <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-quick-ig" target="_blank">📩 SCRIVIMI "KIT" IN DM</a>
+        </div>
+        <div class="content-padding">
+            <p><strong>Attenzione.</strong> Il tuo fatturato è "sulla carta". Stai finanziando la crescita dei tuoi clienti con la tua liquidità.</p>
+            
+            <div class="correction-box">
+                <h3 class="sans">2 CORREZIONI URGENTI:</h3>
+                <p style="margin-top:10px;">1. Dimezza la durata delle rate (Max 3 mesi).</p>
+                <p>2. Porta l'anticipo minimo al 50% senza eccezioni.</p>
+            </div>
+
+            <div class="rule-ribbon">REGOLA: "Policy scritta PRIMA della call"</div>
+
+            <div class="kit-benefits">
+                <h4>📦 Cosa ricevi nel Cashflow Reset Kit:</h4>
+                <ul>
+                    <li><strong>Script "Pagamento Unico"</strong> – Come proporre l'unica soluzione senza rate</li>
+                    <li><strong>Policy Anti-Rate</strong> – Template da inviare PRIMA della call per filtrare</li>
+                    <li><strong>Checklist 7 Regole</strong> – Sistema per uscire dalla dipendenza da rate</li>
+                </ul>
+            </div>
+
+            <div class="urgency-text">
+                ⚠️ <strong>Se continui con rate lunghe</strong>, finanzi i clienti e paghi tu la crescita. Ogni mese che passa peggiora la situazione.
+            </div>
+
+            <div class="btn-container">
+                <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-magnetic" target="_blank">
+                    📩 SCRIVIMI "KIT" IN DM PER RICEVERLO
+                    <span class="btn-subtext">✓ Risposta immediata • ✓ Zero email • ✓ Tutto su Instagram</span>
+                </a>
+            </div>
+            <p class="sans" style="text-align:center; font-size:13px; color:#666; margin-top:10px;">
+                Scrivimi su Instagram così ti mando il kit e possiamo parlare del tuo caso specifico.
+            </p>
+            <button class="btn-secondary" onclick="restartQuiz(true)" style="width:100%; margin-top:20px;">Ricomincia il test</button>
+        </div>
+    </section>
+
+    <!-- ===== RESULT: RISCHIO INSOLUTI ===== -->
+    <section id="result-rischio-insoluti" class="section">
+        <div class="result-header" style="background: #c41e3a;">
+            <p class="sans" style="text-transform:uppercase; font-size:12px; letter-spacing:2px;">Diagnosi Completata</p>
+            <h2>A RISCHIO INSOLUTI</h2>
+            <div class="score-badge">SCORE: <span data-score></span>/32</div>
+            <br>
+            <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-quick-ig" target="_blank">📩 SCRIVIMI "KIT" IN DM</a>
+        </div>
+        <div class="content-padding">
+            <p><strong>Pericolo Imminente.</strong> Non hai un sistema. Ogni vendita è una scommessa e la tua cassa è un colabrodo.</p>
+            
+            <div class="correction-box">
+                <h3 class="sans">2 CORREZIONI URGENTI:</h3>
+                <p style="margin-top:10px;">1. Blocca subito chi ha rate scadute da +7 giorni.</p>
+                <p>2. Crea una policy cashflow rigida entro 48 ore.</p>
+            </div>
+
+            <div class="rule-ribbon">REGOLA: "Niente policy = Niente vendita"</div>
+
+            <div class="kit-benefits">
+                <h4>📦 Cosa ricevi nel Cashflow Reset Kit:</h4>
+                <ul>
+                    <li><strong>Script "Pagamento Unico"</strong> – Come chiudere vendite senza rischio insoluti</li>
+                    <li><strong>Policy Anti-Rate</strong> – Template da implementare OGGI per bloccare l'emorragia</li>
+                    <li><strong>Checklist 7 Regole</strong> – Sistema di emergenza per recuperare controllo della cassa</li>
+                </ul>
+            </div>
+
+            <div class="urgency-text">
+                ⚠️ <strong>Senza policy scritte</strong>, ogni nuova vendita peggiora il problema. Questo kit ti dà il sistema da applicare nelle prossime 48 ore.
+            </div>
+
+            <div class="btn-container">
+                <a href="https://www.instagram.com/lucafrassine_ufficiale/" class="btn-magnetic" target="_blank">
+                    📩 SCRIVIMI "KIT" IN DM PER RICEVERLO
+                    <span class="btn-subtext">✓ Risposta immediata • ✓ Zero email • ✓ Tutto su Instagram</span>
+                </a>
+            </div>
+            <p class="sans" style="text-align:center; font-size:13px; color:#666; margin-top:10px;">
+                Scrivimi su Instagram così ti mando il kit e possiamo parlare del tuo caso specifico.
+            </p>
+            <button class="btn-secondary" onclick="restartQuiz(true)" style="width:100%; margin-top:20px;">Ricomincia il test</button>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2025 Cashflow Audit per Business High-Ticket (100k-700k/anno)<br>
+        Tutti i diritti riservati. Nessuna parte di questo test può essere copiata senza autorizzazione.
+    </footer>
+
+</div>
+
+<script>
+    const questions = [
+        {
+            text: "Quale % di anticipo richiedi mediamente quando vendi un servizio high-ticket?",
+            options: [
+                { text: "71–100%", score: 4 },
+                { text: "51–70%", score: 3 },
+                { text: "31–50%", score: 2 },
+                { text: "0–30% (o niente anticipo)", score: 1 }
+            ]
+        },
+        {
+            text: "Qual è la durata media delle rate che concedi?",
+            options: [
+                { text: "Non concedo rate / Pagamento unico", score: 4 },
+                { text: "2–3 rate", score: 3 },
+                { text: "4–6 rate", score: 2 },
+                { text: "7+ rate", score: 1 }
+            ]
+        },
+        {
+            text: "Quanto spesso concedi sconti o pagamenti agevolati durante la call di vendita?",
+            options: [
+                { text: "Mai, ho una policy fissa", score: 4 },
+                { text: "Raramente (meno del 20% dei casi)", score: 3 },
+                { text: "Spesso (30–50% dei casi)", score: 2 },
+                { text: "Quasi sempre (oltre il 50%)", score: 1 }
+            ]
+        },
+        {
+            text: "Hai una policy scritta su anticipi, rate e scadenze che condividi PRIMA della call?",
+            options: [
+                { text: "Sì, policy scritta e condivisa in automatico", score: 4 },
+                { text: "Ho una policy ma la comunico a voce", score: 3 },
+                { text: "Decido caso per caso", score: 2 },
+                { text: "No, improvviso in base alla situazione", score: 1 }
+            ]
+        },
+        {
+            text: "Cosa fai quando un cliente salta una rata?",
+            options: [
+                { text: "Processo automatico: sollecito + blocco accessi + recupero", score: 4 },
+                { text: "Sollecito manuale entro 7 giorni", score: 3 },
+                { text: "Aspetto che mi contatti lui", score: 2 },
+                { text: "Spesso non me ne accorgo subito", score: 1 }
+            ]
+        },
+        {
+            text: "Quanti clienti negli ultimi 12 mesi hanno finito di pagarti in ritardo o non hanno completato il pagamento?",
+            options: [
+                { text: "Nessuno o meno del 5%", score: 4 },
+                { text: "5–15%", score: 3 },
+                { text: "15–30%", score: 2 },
+                { text: "Oltre il 30% (o non ho i dati)", score: 1 }
+            ]
+        },
+        {
+            text: "Sai esattamente quanto incasserai nei prossimi 90 giorni?",
+            options: [
+                { text: "Sì, ho un forecast preciso (±10%)", score: 4 },
+                { text: "Ho una stima approssimativa", score: 3 },
+                { text: "So più o meno quando scadono le rate", score: 2 },
+                { text: "No, scopro quanto entra quando arriva", score: 1 }
+            ]
+        },
+        {
+            text: "Quando decidi se fare un investimento (team, ads, tool), su cosa ti basi?",
+            options: [
+                { text: "Cashflow previsto nei prossimi 90 giorni", score: 4 },
+                { text: "Saldo conto corrente attuale", score: 3 },
+                { text: "Fatturato del mese", score: 2 },
+                { text: "Sensazione / \"Tanto poi entrano i soldi\"", score: 1 }
+            ]
+        }
+    ];
+
+    let currentQuestion = 0;
+    let selectedOptionIndex = new Array(questions.length).fill(null);
+
+    function startQuiz() {
+        hideAll();
+        document.getElementById('quiz').classList.add('active');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const q = questions[currentQuestion];
+        const container = document.getElementById('question-container');
+        let html = `<div class="question-title">${q.text}</div><ul class="option-list">`;
+        
+        q.options.forEach((opt, i) => {
+            const checked = selectedOptionIndex[currentQuestion] === i ? 'checked' : '';
+            html += `
+                <li class="option-item">
+                    <input type="radio" name="q" id="opt${i}" onchange="selectOption(${i})" ${checked}>
+                    <label for="opt${i}">${opt.text}</label>
+                </li>
+            `;
+        });
+        html += `</ul>`;
+        container.innerHTML = html;
+        
+        document.getElementById('current-q').innerText = currentQuestion + 1;
+        document.getElementById('progress-fill').style.width = ((currentQuestion + 1) / questions.length * 100) + '%';
+        document.getElementById('prev-btn').disabled = currentQuestion === 0;
+        document.getElementById('next-btn').disabled = selectedOptionIndex[currentQuestion] === null;
+    }
+
+    function selectOption(i) {
+        selectedOptionIndex[currentQuestion] = i;
+        document.getElementById('next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            renderQuestion();
+        }
+    }
+
+    function showResults() {
+        hideAll();
+        let score = 0;
+        selectedOptionIndex.forEach((idx, qIdx) => {
+            score += questions[qIdx].options[idx].score;
+        });
+
+        document.querySelectorAll('[data-score]').forEach(el => el.innerText = score);
+
+        let resId = 'result-rischio-insoluti';
+        if (score >= 28) { resId = 'result-cash-first'; }
+        else if (score >= 17) { resId = 'result-rate-dipendente'; }
+        
+        document.getElementById(resId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function restartQuiz(toLanding) {
+        currentQuestion = 0;
+        selectedOptionIndex.fill(null);
+        hideAll();
+        if (toLanding) document.getElementById('landing').classList.add('active');
+        else startQuiz();
+    }
+
+    function hideAll() {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    }
+</script>
+
+</body>
+</html>
